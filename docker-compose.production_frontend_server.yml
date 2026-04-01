@@ -1,0 +1,14 @@
+networks:
+  internal_nwk:
+    driver: bridge
+    driver_opts:
+      com.docker.network.driver.mtu: 1450
+
+services:
+  frontend:
+    image: tijey89/million_miles-frontend
+    env_file: .env
+    ports:
+      - "3001:80"
+    networks:
+      - internal_nwk
